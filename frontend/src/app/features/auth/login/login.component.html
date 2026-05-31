@@ -1,0 +1,64 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center px-3" style="background: #0a0a0a;">
+  <div class="card-premium p-4 p-md-5 animate-fadeInUp" style="max-width: 450px; width: 100%;">
+    
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <img src="assets/logo.svg" alt="VG BARBERSHOP" class="mb-3" style="height: 70px;">
+      <h1 class="h3 fw-bold text-premium mb-2">Bienvenido</h1>
+      <p class="text-premium-muted small">Ingresa con tu teléfono y contraseña</p>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-4">
+        <label class="form-label text-premium-muted small fw-semibold">TELÉFONO</label>
+        <div class="input-group">
+          <span class="input-group-text-premium">
+            <i class="bi bi-phone"></i>
+          </span>
+          <input type="tel" class="form-control input-premium" formControlName="phone" placeholder="5512345678">
+        </div>
+        <div class="text-danger small mt-1" *ngIf="loginForm.get('phone')?.invalid && loginForm.get('phone')?.touched">
+          <span *ngIf="loginForm.get('phone')?.hasError('required')">Teléfono requerido</span>
+          <span *ngIf="loginForm.get('phone')?.hasError('pattern')">10 dígitos válidos</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-premium-muted small fw-semibold">CONTRASEÑA</label>
+        <div class="input-group">
+          <span class="input-group-text-premium">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input [type]="hidePassword ? 'password' : 'text'" class="form-control input-premium" formControlName="password" placeholder="••••••">
+          <button class="btn btn-outline-premium" type="button" (click)="hidePassword = !hidePassword" style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+            <i [class]="hidePassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <div class="text-danger small mt-1" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <span *ngIf="loginForm.get('password')?.hasError('required')">Contraseña requerida</span>
+        </div>
+      </div>
+
+      <div class="text-end mb-3">
+        <a routerLink="/forgot-password" class="link-premium small">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary-premium w-100 py-2 mb-3" [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="!isLoading"><i class="bi bi-box-arrow-in-right me-2"></i>Ingresar</span>
+        <span *ngIf="isLoading"><span class="spinner-border spinner-border-sm me-2"></span>Ingresando...</span>
+      </button>
+    </form>
+
+    <p class="text-center mt-3">
+      ¿No tienes cuenta? 
+      <a routerLink="/register" class="link-premium fw-semibold">Regístrate</a>
+    </p>
+
+    <hr class="my-4" style="background: #2a2a2a;">
+
+    <p class="text-center text-premium-muted small mb-0">
+      <i class="bi bi-scissors"></i> © 2026 VG BARBERSHOP
+    </p>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center px-3 py-5" style="background: #0a0a0a;">
+  <div class="card-premium p-4 p-md-5 animate-fadeInUp" style="max-width: 500px; width: 100%;">
+    
+    <div class="text-center mb-4">
+      <img src="assets/logo.svg" alt="VG BARBERSHOP" class="mb-3" style="height: 60px;">
+      <h1 class="h4 fw-bold text-premium mb-2">Crear cuenta</h1>
+      <p class="text-premium-muted small">Completa tus datos para registrarte</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label text-premium-muted small fw-semibold">NOMBRE COMPLETO</label>
+        <input type="text" class="form-control input-premium" formControlName="full_name" placeholder="Juan Pérez">
+        <div class="text-danger small mt-1" *ngIf="registerForm.get('full_name')?.invalid && registerForm.get('full_name')?.touched">
+          <span>Nombre requerido</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label text-premium-muted small fw-semibold">EDAD</label>
+          <input type="number" class="form-control input-premium" formControlName="age" placeholder="25">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label text-premium-muted small fw-semibold">CIUDAD</label>
+          <input type="text" class="form-control input-premium" formControlName="city" placeholder="CDMX">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-premium-muted small fw-semibold">TELÉFONO</label>
+        <div class="input-group">
+          <span class="input-group-text-premium">
+            <i class="bi bi-phone"></i>
+          </span>
+          <input type="tel" class="form-control input-premium" formControlName="phone" placeholder="5512345678">
+        </div>
+        <div class="text-danger small mt-1" *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+          <span *ngIf="registerForm.get('phone')?.hasError('required')">Teléfono requerido</span>
+          <span *ngIf="registerForm.get('phone')?.hasError('pattern')">10 dígitos válidos</span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label text-premium-muted small fw-semibold">CONTRASEÑA</label>
+        <div class="input-group">
+          <span class="input-group-text-premium">
+            <i class="bi bi-lock"></i>
+          </span>
+          <input [type]="hidePassword ? 'password' : 'text'" class="form-control input-premium" formControlName="password" placeholder="Mínimo 6 caracteres">
+          <button class="btn btn-outline-premium" type="button" (click)="hidePassword = !hidePassword">
+            <i [class]="hidePassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <div class="text-danger small mt-1" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          <span *ngIf="registerForm.get('password')?.hasError('required')">Contraseña requerida</span>
+          <span *ngIf="registerForm.get('password')?.hasError('minlength')">Mínimo 6 caracteres</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label text-premium-muted small fw-semibold">CONFIRMAR CONTRASEÑA</label>
+        <div class="input-group">
+          <span class="input-group-text-premium">
+            <i class="bi bi-check-circle"></i>
+          </span>
+          <input [type]="hideConfirm ? 'password' : 'text'" class="form-control input-premium" formControlName="confirmPassword" placeholder="Repite tu contraseña">
+          <button class="btn btn-outline-premium" type="button" (click)="hideConfirm = !hideConfirm">
+            <i [class]="hideConfirm ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        <div class="text-danger small mt-1" *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched">
+          <span>Las contraseñas no coinciden</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary-premium w-100 py-2 mb-3" [disabled]="registerForm.invalid || isLoading">
+        <span *ngIf="!isLoading"><i class="bi bi-person-plus me-2"></i>Registrarse</span>
+        <span *ngIf="isLoading"><span class="spinner-border spinner-border-sm me-2"></span>Registrando...</span>
+      </button>
+    </form>
+
+    <p class="text-center mt-3">
+      ¿Ya tienes cuenta? 
+      <a routerLink="/login" class="link-premium fw-semibold">Inicia sesión</a>
+    </p>
+  </div>
+</div>
